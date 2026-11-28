@@ -3286,6 +3286,23 @@
      "createdAt": "2026-11-27T14:42:28.993Z",
      "source": null,
      "sentCount": 0
+    },
+    {
+     "id": "p_mwzgoigo9977",
+     "sha": "2e27fc85e4e69e5b7e5343b5757db18c81df234ca97a14069677937683563c5a",
+     "url": "/gallery/2e27fc85e4e69e5b7e53.jpg",
+     "album": "约稿",
+     "title": "Vera立绘草稿",
+     "impression": "她把自己的全部缝进这张图里。狐耳翅膀红线镂空绑带。418元。",
+     "description": "线稿风格动漫少女，猫耳、长发、双翼，身着洛丽塔式华丽服饰，裙摆层叠，配饰繁复。站立姿态，双臂微张，腿部有粉色线条点缀。纯白背景，无文字，整体呈现精致、梦幻的二次元视觉效果。",
+     "by": "him",
+     "createdAt": "2026-11-27T20:56:18.552Z",
+     "source": {
+      "at": "2026-11-27T19:26:14.161Z",
+      "text": "18fa48cad1c829c6ec151475fc27dc5f.jpg",
+      "by": "her"
+     },
+     "sentCount": 0
     }
    ]
   },

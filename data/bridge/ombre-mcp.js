@@ -5,7 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const readline = require('readline');
-const root = 'https://myo.zeabur.app';
+const root = process.env.OMBRE_URL || 'http://127.0.0.1:18001';
 const authFile = path.join(__dirname, '.ombre-mcp-auth.json');
 let sessionId = '';
 let protocol = '2024-11-05';
