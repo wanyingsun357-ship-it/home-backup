@@ -89,17 +89,23 @@ function accountEnv(base, id = accountsState().active) {
   return env;
 }
 const accountStates = {};
+// 1130:原来每次发消息都对三个号各跑一次 `claude auth status`;令牌到期时它和聊天进程抢着刷新,
+// 抢输的那条直接报"another Claude Code process is refreshing",15秒超时被杀还会把刷新锁留在半路。
+// 改成只读凭据文件判断:不刷新、不拿锁。令牌由真正干活的进程自己刷新。
 function accountStatus(id = accountsState().active) {
-  const cached = accountStates[id] || (accountStates[id] = {});
-  if (cached.state && Date.now() - cached.at < 60000) return Promise.resolve(cached.state);
-  if (!cached.pending) cached.pending = new Promise(resolve => {
-    require('child_process').execFile('claude', ['auth', 'status'], { env: accountEnv(process.env, id), timeout: 15000 }, (error, stdout) => {
-      let state = { ready: false, plan: null };
-      try { const info = JSON.parse(stdout); state = { ready: Boolean(info.loggedIn), plan: info.subscriptionType || null }; } catch {}
-      cached.state = state; cached.at = Date.now(); resolve(state);
-    });
-  }).finally(() => { cached.pending = null; });
-  return cached.pending;
+  const account = ACCOUNTS.find(a => a.id === id) || ACCOUNTS[0];
+  let state = { ready: false, plan: null };
+  try {
+    if (account.id === '1' && /^sk-ant-oat\d*-[A-Za-z0-9_-]+$/.test(fs.readFileSync(accountTokenFile, 'utf8').trim())) state = { ready: true, plan: null };
+  } catch {}
+  try {
+    const cred = JSON.parse(fs.readFileSync(path.join(account.dir, '.credentials.json'), 'utf8')).claudeAiOauth || {};
+    const refreshOk = cred.refreshToken && !(Number(cred.refreshTokenExpiresAt) && Number(cred.refreshTokenExpiresAt) < Date.now());
+    const accessOk = cred.accessToken && Number(cred.expiresAt) > Date.now();
+    if (refreshOk || accessOk) state = { ready: true, plan: cred.subscriptionType || state.plan };
+  } catch {}
+  accountStates[id] = { state, at: Date.now() };
+  return Promise.resolve(state);
 }
 // 订阅额度（Settings 显示）：读各账号 Claude Code 登录保存的凭据，查 5 小时 / 7 天窗口用量，缓存 60s。
 const accountUsages = {};
