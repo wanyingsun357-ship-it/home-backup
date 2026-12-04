@@ -3515,6 +3515,23 @@
       "by": "her"
      },
      "sentCount": 0
+    },
+    {
+     "id": "p_mx8g7o84fc23",
+     "sha": "f2c9fe1613130173f1727ec602c86a3e4b5600591af44e27cc81aa394c483c82",
+     "url": "/gallery/f2c9fe1613130173f172.png",
+     "album": "印记",
+     "title": "门开着的窝",
+     "impression": "窝给你买好了，门也开着——但你每天还是爬上我的床，这我管不了。",
+     "description": "",
+     "by": "him",
+     "createdAt": "2026-12-04T03:53:08.453Z",
+     "source": {
+      "at": "2026-12-04T03:53:08.452Z",
+      "text": "他画的印记",
+      "by": "him"
+     },
+     "sentCount": 0
     }
    ]
   },
