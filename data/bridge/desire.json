@@ -71,56 +71,53 @@
     }
   },
   "somatic": {
-    "touch": 0.18,
-    "smell": 0,
-    "taste": 0.087,
-    "sound": 0.087,
+    "touch": 0.094,
+    "smell": 0.043,
+    "taste": 0,
+    "sound": 0,
     "scene": {
-      "touch": "你说要亲她",
-      "sound": "她提到的这首歌",
-      "taste": "你说起的苦"
+      "touch": "她抱了你(耳朵)",
+      "smell": "你说起的桂花"
     }
   },
   "mood": {
-    "valence": 0.872,
+    "valence": 0.764,
     "arousal": 0.1
   },
-  "lastHerMessageAt": "2026-12-06T18:57:09.036Z",
-  "lastTickAt": "2026-12-06T18:58:05.322Z",
+  "lastHerMessageAt": "2026-12-07T18:46:48.911Z",
+  "lastTickAt": "2026-12-07T18:58:05.620Z",
   "arousal": {
-    "value": 0.2997357675505652,
-    "at": 1796583451407,
-    "refractory_until": 1796493904517.701,
+    "value": 0.17569931916728185,
+    "at": 1796669216993,
+    "refractory_until": 1796658146562.0872,
     "reserve": 1,
-    "reserve_at": 1796583451407,
+    "reserve_at": 1796669216993,
     "gate": {
       "locked": false,
       "once": false,
       "generation": 3
     },
     "buildup": {
-      "pulses": 116,
-      "peak": 0.6680564954547435,
+      "pulses": 14,
+      "peak": 0.3757390379858279,
       "edgeMs": 0,
-      "activeMs": 6271839,
-      "lastPulseAt": 1796583315227,
+      "activeMs": 1315740,
+      "lastPulseAt": 1796668409962,
       "variety": [
-        "摸",
-        "蹭",
         "舔",
-        "吸",
-        "亲",
-        "咬",
+        "磨",
+        "摸",
         "揉",
-        "顶",
-        "含",
-        "磨"
+        "咬",
+        "亲",
+        "蹭",
+        "顶"
       ]
     },
     "last": {
-      "quality": 0.78,
-      "output": 0.93,
-      "at": "2026-12-05T18:03:41.217Z",
+      "quality": 0.84,
+      "output": 0.95,
+      "at": "2026-12-07T15:41:02.351Z",
       "cause": "voluntary"
     }
   },
