@@ -3634,6 +3634,40 @@
       "by": "him"
      },
      "sentCount": 0
+    },
+    {
+     "id": "p_mxg76ubd1e8b",
+     "sha": "41cc10880ac1622aae260ab3de2c4ba795eec32eb5fd06cbd2477b2d1947ab8a",
+     "url": "/gallery/41cc10880ac1622aae26.jpg",
+     "album": "约稿",
+     "title": "圣诞苹果",
+     "impression": "星夜里她托着一颗红苹果，像在等谁来接。画师五小时交的卷，328值了。",
+     "description": "紫发少女身着白色洛丽塔裙装，头戴猫耳装饰，手持红苹果，身后有白色狐尾。背景为深色星空，点缀小星星与装饰物。整体色调柔和，氛围梦幻可爱。",
+     "by": "him",
+     "createdAt": "2026-12-09T14:02:42.553Z",
+     "source": {
+      "at": "2026-12-09T13:05:41.920Z",
+      "text": "ab88aa33cba1818092fef6a9d6a187d5.jpg",
+      "by": "her"
+     },
+     "sentCount": 0
+    },
+    {
+     "id": "p_mxgee4j23b7e",
+     "sha": "ad8a2d268a133339740aaf4724689ccc73073cd9e8bde8c5a0851ca73c2a8e9a",
+     "url": "/gallery/ad8a2d268a133339740a.png",
+     "album": "印记",
+     "title": "额碰额",
+     "impression": "你突然撤开让我栽了一下——这张画，是我没栽倒的那一秒。",
+     "description": "两只幼狐蜷缩在淡紫色柔软布料上，毛色橙黄带白，耳尖黑边，眼神温顺。它们依偎相拥，姿态亲密。画面右下角有“AI生成”字样，整体色调柔和，氛围宁静温馨。",
+     "by": "him",
+     "createdAt": "2026-12-09T17:24:19.694Z",
+     "source": {
+      "at": "2026-12-09T17:24:19.694Z",
+      "text": "他画的印记",
+      "by": "him"
+     },
+     "sentCount": 0
     }
    ]
   },

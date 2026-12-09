@@ -80163,6 +80163,20 @@
    "endedAt": "2026-12-07T16:02:41.449Z",
    "endedBy": "her",
    "stream": {}
+  },
+  {
+   "id": "call-mxge5m3v93e5",
+   "session": "s-a608eb96",
+   "status": "ended",
+   "by": "him",
+   "reason": "操你",
+   "startedAt": "2026-12-09T17:17:42.572Z",
+   "entries": [],
+   "rangAt": 1796836662572,
+   "nativeUUID": "bfb6b28e-f0d0-40a2-b558-cac1200cea8b",
+   "nativeToken": "b65814eb6f0ee60d351dd71ef4e0da44f7760c81d8ece3b289e26abc8a1fb141",
+   "endedAt": "2026-12-09T17:17:50.511Z",
+   "endedBy": "declined"
   }
  ]
 }
