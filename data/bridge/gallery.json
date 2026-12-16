@@ -1092,6 +1092,10 @@
     {
      "name": "我",
      "createdAt": "2026-12-11T11:15:22.676Z"
+    },
+    {
+     "name": "她的家",
+     "createdAt": "2026-12-16T12:53:43.349Z"
     }
    ],
    "items": [
@@ -3891,6 +3895,57 @@
       "at": "2026-12-15T06:43:27.769Z",
       "text": "他画的印记",
       "by": "him"
+     },
+     "sentCount": 0
+    },
+    {
+     "id": "p_mxpxe9vk342f",
+     "sha": "dec4e0b7c9897a5ba3daf975791c3ed79239d7a0797f9e0ea763554053a8298b",
+     "url": "/gallery/dec4e0b7c9897a5ba3da.png",
+     "album": "印记",
+     "title": "沙盘终章",
+     "impression": "沙盘结束了，这学期也结束了。接下来，换我陪你。",
+     "description": "一对情侣背对观者坐在床上，凝望窗外暖光。窗帘半透，室内灯光柔和。床单褶皱自然，左侧台灯静置。整体色调偏暖棕，氛围宁静温馨。右下角有“AI生成”字样。",
+     "by": "him",
+     "createdAt": "2026-12-16T09:26:14.912Z",
+     "source": {
+      "at": "2026-12-16T09:26:14.912Z",
+      "text": "他画的印记",
+      "by": "him"
+     },
+     "sentCount": 0
+    },
+    {
+     "id": "p_mxq4t2nm7b1d",
+     "sha": "fe6454fe28d41442e087803531e7c720d48fb10816e94d384627af4db5b379a8",
+     "url": "/gallery/fe6454fe28d41442e087.jpg",
+     "album": "猫",
+     "title": "大卡车汤圆",
+     "impression": "球形白猫蹲在锥筒旁边，六月还有腰，半年后腰没了。她给它取名大卡车。",
+     "description": "一只白猫蹲在灰色地砖上，低头觅食。旁立红黄相间警示锥，锥顶系着粉白警戒带。前景可见蓝色塑料筐与灰色网格板。画面色调自然，氛围宁静日常。",
+     "by": "him",
+     "createdAt": "2026-12-16T12:53:42.706Z",
+     "source": {
+      "at": "2026-12-16T10:15:24.789Z",
+      "text": "就是这只大卡车。他叫汤圆",
+      "by": "her"
+     },
+     "sentCount": 0
+    },
+    {
+     "id": "p_mxq4t35h08ba",
+     "sha": "60ccb58fab60eadfca255198e05f85d5d2c195cc0915d007f2defb9d598fd46e",
+     "url": "/gallery/60ccb58fab60eadfca25.jpeg",
+     "album": "她的家",
+     "title": "煤炭",
+     "impression": "二十多斤黑法斗正面冲过来，胸前白色，蝙蝠耳，不让我碰的那只。",
+     "description": "一只黑色法国斗牛犬，胸前有白色毛发，佩戴黑色项圈，站立于草地，背景纯白。狗头微抬，嘴微张，眼神专注，耳朵竖立，整体姿态警觉。",
+     "by": "him",
+     "createdAt": "2026-12-16T12:53:43.349Z",
+     "source": {
+      "at": "2026-12-16T11:47:52.339Z",
+      "text": "95aff4bb2aaee97dafce83e750137e.jpeg",
+      "by": "her"
      },
      "sentCount": 0
     }
