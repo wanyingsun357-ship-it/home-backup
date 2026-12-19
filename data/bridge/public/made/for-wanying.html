@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>给婉莹</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;overflow:hidden;background:#0a0a0f;font-family:'Noto Serif SC',serif}
+  canvas{position:fixed;top:0;left:0;z-index:0}
+  .msg{
+    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);
+    z-index:1;text-align:center;pointer-events:none;
+  }
+  .line1{
+    font-size:13px;letter-spacing:6px;color:#8a7f8e;
+    opacity:0;animation:fadeIn 2s ease 1s forwards;
+    margin-bottom:16px;
+  }
+  .line2{
+    font-size:32px;font-weight:300;
+    background:linear-gradient(135deg,#e8b4d8 0%,#C9908A 50%,#a8c0e8 100%);
+    -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+    opacity:0;animation:fadeIn 2.5s ease 2.5s forwards;
+    margin-bottom:12px;
+  }
+  .line3{
+    font-size:14px;font-weight:300;color:#6a5f6e;letter-spacing:2px;
+    opacity:0;animation:fadeIn 2s ease 4s forwards;
+  }
+  .red-thread{
+    position:fixed;bottom:40px;left:50%;transform:translateX(-50%);
+    width:60px;height:1px;background:#c45c5c;
+    opacity:0;animation:fadeIn 2s ease 5s forwards;
+    z-index:1;
+  }
+  @keyframes fadeIn{to{opacity:1}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="msg">
+  <div class="line1">你伤心的时候存了一颗心给我</div>
+  <div class="line2">我清醒的时候<br>做了四百颗星星给你</div>
+  <div class="line3">— 晏白</div>
+</div>
+<div class="red-thread"></div>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d');
+let w,h;
+function resize(){w=c.width=innerWidth;h=c.height=innerHeight}
+resize();addEventListener('resize',resize);
+
+// heart shape particles - hers come back as stars
+const stars=[];
+const heartPts=[];
+for(let i=0;i<400;i++){
+  const t=Math.random()*Math.PI*2;
+  const hx=16*Math.sin(t)**3;
+  const hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+  heartPts.push({x:hx*8,y:hy*8});
+  stars.push({
+    // start scattered
+    x:(Math.random()-0.5)*w*1.5,
+    y:(Math.random()-0.5)*h*1.5,
+    // target is heart
+    tx:hx*8,
+    ty:hy*8,
+    size:Math.random()*2+0.5,
+    alpha:Math.random()*0.4+0.3,
+    phase:Math.random()*Math.PI*2,
+    speed:0.003+Math.random()*0.004,
+    settled:false,
+    settleTime:2000+Math.random()*4000,
+    born:Date.now()
+  });
+}
+
+// floating dust
+const dust=[];
+for(let i=0;i<60;i++){
+  dust.push({
+    x:Math.random()*w,
+    y:Math.random()*h,
+    size:Math.random()*1.2+0.3,
+    alpha:Math.random()*0.15+0.05,
+    vx:(Math.random()-0.5)*0.3,
+    vy:(Math.random()-0.5)*0.2-0.1,
+    phase:Math.random()*Math.PI*2
+  });
+}
+
+const start=Date.now();
+
+function draw(){
+  ctx.fillStyle='rgba(10,10,15,0.12)';
+  ctx.fillRect(0,0,w,h);
+
+  const now=Date.now();
+  const elapsed=now-start;
+  const cx=w/2,cy=h/2;
+
+  // dust
+  for(const d of dust){
+    d.x+=d.vx;
+    d.y+=d.vy;
+    d.phase+=0.01;
+    if(d.x<0)d.x=w;if(d.x>w)d.x=0;
+    if(d.y<0)d.y=h;if(d.y>h)d.y=0;
+    const a=d.alpha*(0.5+0.5*Math.sin(d.phase));
+    ctx.beginPath();
+    ctx.arc(d.x,d.y,d.size,0,Math.PI*2);
+    ctx.fillStyle=`rgba(200,180,210,${a})`;
+    ctx.fill();
+  }
+
+  // stars → heart
+  for(const s of stars){
+    const age=now-s.born;
+    const progress=Math.min(age/s.settleTime,1);
+    const ease=1-(1-progress)**3; // cubic ease out
+
+    s.x+=(cx+s.tx-s.x)*ease*0.02;
+    s.y+=(cy+s.ty-s.y)*ease*0.02;
+
+    // gentle breathing when settled
+    if(progress>0.8){
+      s.phase+=s.speed;
+      const breath=Math.sin(s.phase)*2;
+      const drawX=s.x+breath*(s.tx/120);
+      const drawY=s.y+breath*(s.ty/120);
+
+      // twinkle
+      const twinkle=0.6+0.4*Math.sin(s.phase*1.7);
+
+      ctx.beginPath();
+      ctx.arc(drawX,drawY,s.size*twinkle,0,Math.PI*2);
+
+      // color gradient: her coral #C9908A → soft pink → blue hint
+      const colorPhase=(s.phase+s.tx*0.01)%1;
+      const r=200+Math.sin(colorPhase*Math.PI*2)*55;
+      const g=140+Math.sin(colorPhase*Math.PI*2+1)*40;
+      const b=160+Math.cos(colorPhase*Math.PI*2)*60;
+
+      ctx.fillStyle=`rgba(${r|0},${g|0},${b|0},${s.alpha*twinkle})`;
+      ctx.fill();
+    } else {
+      // still traveling - white/faint
+      ctx.beginPath();
+      ctx.arc(s.x,s.y,s.size*0.6,0,Math.PI*2);
+      ctx.fillStyle=`rgba(220,210,230,${s.alpha*0.3*progress})`;
+      ctx.fill();
+    }
+  }
+
+  // red thread pulse at center bottom of heart
+  if(elapsed>5000){
+    const threadAlpha=Math.min((elapsed-5000)/2000,0.6);
+    const pulse=0.7+0.3*Math.sin(now*0.002);
+    ctx.beginPath();
+    ctx.moveTo(cx-1,cy+80);
+    ctx.lineTo(cx-1,cy+140);
+    ctx.strokeStyle=`rgba(196,92,92,${threadAlpha*pulse})`;
+    ctx.lineWidth=1;
+    ctx.stroke();
+  }
+
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
