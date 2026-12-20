@@ -33,10 +33,10 @@ function create(file,{queueDir=path.join(path.dirname(file),'../wake-outbox'),di
  function save(){const temp=file+'.tmp';fs.writeFileSync(temp,JSON.stringify(records),{mode:0o600});fs.renameSync(temp,file);}
  function safeSave(){clearTimeout(pendingSave);pendingSave=null;try{save();}catch(e){console.error('[footprints] write failed',e.code||'error');}}
  if(records.length)safeSave();
- function track(proc,{session,kind,reason='',model=''}){
+ function track(proc,{session,kind,reason='',model='',timeoutMs=240000,transcriptId=''}){
   const r={id:crypto.randomUUID(),session,kind,reason:String(reason).slice(0,500),model,at:new Date().toISOString(),status:'running',text:'',reasoning:'',activities:[]};records.unshift(r);records=records.slice(0,5000);safeSave();
   let output='',stderr='',pending='',done=false;const finish=(status)=>{if(done)return;done=true;clearTimeout(timer);r.status=status;r.finishedAt=new Date().toISOString();safeSave();};
-  const timer=setTimeout(()=>finish('timeout'),250000);timer.unref?.();
+  const timer=setTimeout(()=>finish('timeout'),timeoutMs+10000);timer.unref?.();
   proc.stdout.on('data',d=>{if(output.length<2000000)output+=d.toString();});
   function line(value){
    if(value.startsWith('__AYAN_FOOTPRINT__')){try{
@@ -49,7 +49,12 @@ function create(file,{queueDir=path.join(path.dirname(file),'../wake-outbox'),di
   }
   proc.stderr?.on('data',d=>{pending+=d.toString();let n;while((n=pending.indexOf('\n'))>=0){line(pending.slice(0,n));pending=pending.slice(n+1);}if(pending.length>100000)pending=pending.slice(-4000);});
   proc.on('error',e=>{r.error=redact(e.message||'进程启动失败').slice(0,500);finish('failed');});
-  proc.on('close',(code,signal)=>{if(done)return;if(pending)line(pending);r.exitCode=code;r.signal=signal||undefined;try{const j=JSON.parse(output);r.text=String(j.result||'').replace(/\[QUIET\]/gi,'').trim();r.reasoning=String(j.reasoning||r.reasoning||'');if(!r.activities.length&&j.session_id){const t=fromTranscript(j.session_id,r.at);if(t){r.activities=t.activities;if(!r.reasoning)r.reasoning=t.reasoning.slice(0,1000000);}}if(j.is_error)r.error=redact(j.error||j.result||stderr).slice(0,500);r.model=j.model||model;finish(code||j.is_error?'failed':/\[QUIET\]/i.test(j.result||'')?'quiet':'completed');}catch{r.error=stderr.trim().slice(0,500)||'进程未返回完整结果；旧记录或进程中断可能没有详细原因。';finish(signal==='SIGTERM'?'timeout':'failed');}});
+  proc.on('close',(code,signal)=>{if(done)return;if(pending)line(pending);r.exitCode=code;r.signal=signal||undefined;try{const j=JSON.parse(output);r.text=String(j.result||'').replace(/\[QUIET\]/gi,'').trim();r.reasoning=String(j.reasoning||r.reasoning||'');if(!r.activities.length&&j.session_id){const t=fromTranscript(j.session_id,r.at);if(t){r.activities=t.activities;if(!r.reasoning)r.reasoning=t.reasoning.slice(0,1000000);}}if(j.is_error)r.error=redact(j.error||j.result||stderr).slice(0,500);r.model=j.model||model;finish(code||j.is_error?'failed':/\[QUIET\]/i.test(j.result||'')?'quiet':'completed');}catch{
+   // 1220:被桥的计时器停掉时 CLI 自己处理 SIGTERM、以 143 退出,stderr 里只剩 stdin 提示这类杂讯;显示真实原因,并从对话记录补出已经做过的事。
+   const timedOut=proc.ayanTimedOut||signal==='SIGTERM'||code===143;
+   if(timedOut){r.error=`超过 ${Math.round(timeoutMs/60000)} 分钟时限，被桥停掉了；这一轮要说的话没有送出，已经做完的事见足迹。`;if(!r.activities.length&&transcriptId){const t=fromTranscript(transcriptId,r.at);if(t){r.activities=t.activities;if(!r.reasoning)r.reasoning=t.reasoning.slice(0,1000000);}}}
+   else r.error=stderr.trim().slice(0,500)||'进程未返回完整结果；旧记录或进程中断可能没有详细原因。';
+   finish(timedOut?'timeout':'failed');}});
  }
  function list(store,{session='',offset=0,limit=20}={}){
   if(session&&!store.sessions.some(s=>s.id===session))throw Error('unknown session');
