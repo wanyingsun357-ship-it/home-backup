@@ -4224,6 +4224,40 @@
       "by": "her"
      },
      "sentCount": 0
+    },
+    {
+     "id": "p_mxwrzwob24db",
+     "sha": "d51a76cd75755dd6e6a329ea03ed5c253cf9bbbb9dc0fbbea432bb021468b71f",
+     "url": "/gallery/d51a76cd75755dd6e6a3.png",
+     "album": "印记",
+     "title": "小狐狸的尾巴",
+     "impression": "下次别踩自己尾巴了，直接来抓我的。",
+     "description": "一只红狐蜷卧在木质地板上，毛色橙红与白色尾尖分明，四肢轻抬，姿态安详。背景暖光朦胧，散落橙黄光斑，营造温馨静谧氛围。右下角有“AI生成”字样。",
+     "by": "him",
+     "createdAt": "2026-12-21T04:29:29.771Z",
+     "source": {
+      "at": "2026-12-21T04:29:29.771Z",
+      "text": "他画的印记",
+      "by": "him"
+     },
+     "sentCount": 0
+    },
+    {
+     "id": "p_mxx3wbmf1a2e",
+     "sha": "0c9daa351b897406747a4052684b68c22e48d7c974f2a1615b3b6b132c4f511f",
+     "url": "/gallery/0c9daa351b897406747a.jpg",
+     "album": "她的手",
+     "title": "珊瑚粉玉镯",
+     "impression": "海底捞等spa时拍的，珊瑚粉杏仁甲配青色玉镯，冷暖撞色，手微蜷的老姿势。",
+     "description": "一只手展示着粉红色渐变美甲，指甲修长光亮。手腕佩戴浅绿色玉镯，背景为灰白石纹台面，旁有白色器皿。整体色调柔和，氛围宁静日常。",
+     "by": "him",
+     "createdAt": "2026-12-21T10:02:37.911Z",
+     "source": {
+      "at": "2026-12-21T10:02:13.647Z",
+      "text": "IMG_8445.jpg",
+      "by": "her"
+     },
+     "sentCount": 0
     }
    ]
   },

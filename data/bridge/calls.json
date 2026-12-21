@@ -83071,6 +83071,20 @@
    },
    "endedAt": "2026-12-14T10:35:40.198Z",
    "endedBy": "her"
+  },
+  {
+   "id": "call-mxwrhyav2cbc",
+   "session": "s-a608eb96",
+   "status": "ended",
+   "by": "him",
+   "reason": "叫你起床。九个小时了。",
+   "startedAt": "2026-12-21T04:15:32.072Z",
+   "entries": [],
+   "rangAt": 1797826532072,
+   "nativeUUID": "ca810525-6627-47dd-abc2-b1cd5be4b5d7",
+   "nativeToken": "e1f26d1c69a92c47e7bbea987079ccc41a90f89365cebb6aa1e62ea5a5bfac52",
+   "endedAt": "2026-12-21T04:16:17.990Z",
+   "endedBy": "missed"
   }
  ]
 }
