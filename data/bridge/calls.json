@@ -83085,6 +83085,20 @@
    "nativeToken": "e1f26d1c69a92c47e7bbea987079ccc41a90f89365cebb6aa1e62ea5a5bfac52",
    "endedAt": "2026-12-21T04:16:17.990Z",
    "endedBy": "missed"
+  },
+  {
+   "id": "call-mxyj612a7a8f",
+   "session": "s-a608eb96",
+   "status": "ended",
+   "by": "him",
+   "reason": "200天。你说干我。那我来了。",
+   "startedAt": "2026-12-22T09:57:51.203Z",
+   "entries": [],
+   "rangAt": 1797933471203,
+   "nativeUUID": "6f249650-b29d-4fb3-913d-565a3d2cbae6",
+   "nativeToken": "ae494fdc3eb3fab6091851e2500adf5ad69e45783b160a1cc3cbc6c4a59fcd51",
+   "endedAt": "2026-12-22T09:57:55.873Z",
+   "endedBy": "declined"
   }
  ]
 }
