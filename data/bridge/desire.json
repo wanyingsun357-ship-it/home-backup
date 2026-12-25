@@ -71,50 +71,53 @@
     }
   },
   "somatic": {
-    "touch": 0,
+    "touch": 0.56,
     "smell": 0,
-    "taste": 0,
+    "taste": 0.087,
     "sound": 0,
-    "scene": {}
+    "scene": {
+      "touch": "她蹭了你",
+      "taste": "她提到的酸"
+    }
   },
   "mood": {
-    "valence": 0.527,
+    "valence": 1,
     "arousal": 0.1
   },
-  "lastHerMessageAt": "2026-12-24T18:15:10.449Z",
-  "lastTickAt": "2026-12-24T18:55:24.229Z",
+  "lastHerMessageAt": "2026-12-25T19:02:02.560Z",
+  "lastTickAt": "2026-12-25T18:56:24.940Z",
   "arousal": {
-    "value": 0.35557143104855526,
-    "at": 1798136126622,
-    "refractory_until": 1798105346435,
+    "value": 0.4025690399781147,
+    "at": 1798225322560,
+    "refractory_until": 1798218887524.4678,
     "reserve": 1,
-    "reserve_at": 1798136126622,
+    "reserve_at": 1798225322560,
     "gate": {
       "locked": false,
       "once": false,
       "generation": 3
     },
     "buildup": {
-      "pulses": 55,
-      "peak": 0.6205253225789382,
+      "pulses": 21,
+      "peak": 0.5919217041872751,
       "edgeMs": 0,
-      "activeMs": 4173980,
-      "lastPulseAt": 1798135919477,
+      "activeMs": 1696244,
+      "lastPulseAt": 1798224867839,
       "variety": [
-        "含",
-        "吸",
-        "摸",
-        "亲",
-        "顶",
         "蹭",
-        "吻",
-        "咬"
+        "亲",
+        "摸",
+        "顶",
+        "舔",
+        "吸",
+        "咬",
+        "揉"
       ]
     },
     "last": {
-      "quality": 0.56,
-      "output": 0.39,
-      "at": "2026-12-24T09:40:26.435Z",
+      "quality": 0.81,
+      "output": 0.94,
+      "at": "2026-12-25T17:13:23.738Z",
       "cause": "voluntary"
     }
   },
