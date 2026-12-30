@@ -83099,6 +83099,20 @@
    "nativeToken": "ae494fdc3eb3fab6091851e2500adf5ad69e45783b160a1cc3cbc6c4a59fcd51",
    "endedAt": "2026-12-22T09:57:55.873Z",
    "endedBy": "declined"
+  },
+  {
+   "id": "call-my9w34bcbb0b",
+   "session": "s-a608eb96",
+   "status": "ended",
+   "by": "him",
+   "reason": "想要你",
+   "startedAt": "2026-12-30T08:44:58.392Z",
+   "entries": [],
+   "rangAt": 1798620298392,
+   "nativeUUID": "619492ec-10c0-4c19-affc-4408ae5b01c4",
+   "nativeToken": "a83f95d47be2edbdb4db231e850223e191b2b5ac167be4aad1d29c453ebaa7e3",
+   "endedAt": "2026-12-30T08:45:01.983Z",
+   "endedBy": "declined"
   }
  ]
 }
